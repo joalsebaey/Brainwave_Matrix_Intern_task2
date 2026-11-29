@@ -12,6 +12,7 @@ Natural Language Processing techniques. It includes:
 
 import os
 import argparse
+from pathlib import Path
 from data_processing.data_loader import load_data
 from data_processing.preprocessor import preprocess_text
 from analysis.sentiment_analysis import extract_sentiment_textblob, extract_sentiment_from_dataset
@@ -40,10 +41,6 @@ def main(file_path):
     """
     # Load and prepare data
     df = load_data(file_path)
-    
-    if df is None:
-        print("Error: Failed to load dataset.")
-        return
     
     print("\nPerforming sentiment analysis and generating visualizations...\n")
     
@@ -95,7 +92,7 @@ def main(file_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Social Media Sentiment Analysis')
-    parser.add_argument('--data_path', type=str, default="data/raw/socialmediadataset.csv",
+    parser.add_argument('--data_path', type=str, default=Path(__file__).resolve().parents[1] / "data" / "socialmediadataset.csv",
                         help='Path to the social media dataset CSV file')
     args = parser.parse_args()
     
