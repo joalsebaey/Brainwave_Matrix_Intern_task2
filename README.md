@@ -1,5 +1,3 @@
-# Brainwave_Matrix_Intern_task2
-Social Media Sentiment Analysis
 # Social Media Sentiment Analysis
 
 ## Overview
@@ -32,8 +30,8 @@ This project performs comprehensive sentiment analysis on social media data usin
 ### Installation
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/social-media-sentiment-analysis.git
-cd social-media-sentiment-analysis
+git clone https://github.com/joalsebaey/Brainwave_Matrix_Intern_task2.git
+cd Brainwave_Matrix_Intern_task2
 ```
 
 2. Create a virtual environment:
@@ -44,25 +42,22 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 3. Install dependencies:
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m nltk.downloader stopwords wordnet
 ```
 
 ### Usage
 Run the main analysis script:
 ```bash
-python src/main.py --data_path data/raw/socialmediadataset.csv
+python src/main.py
 ```
 
-For exploratory analysis, check the Jupyter notebooks:
-```bash
-jupyter notebook notebooks/exploratory_analysis.ipynb
-```
+The default input is `data/socialmediadataset.csv`. Pass `--data_path PATH` for another export with the same columns. Plots use TextBlob polarity and are written to `visualization_output/`.
 
 ## Project Structure
 ```
 social-media-sentiment-analysis/
 ├── src/                   # Source code
-├── notebooks/             # Jupyter notebooks
 ├── data/                  # Data files
 ├── visualization_output/  # Generated visualizations
 └── docs/                  # Documentation
@@ -86,6 +81,4 @@ The analysis is based on social media data from multiple platforms including Twi
 [MIT License](LICENSE)
 
 ## Contact
-Your Name - [yousefayman150@gmail.com](yousef alsebaey)
-
-Project Link: [[https://github.com/yourusername/social-media-sentiment-analysis](https://github.com/yourusername/social-media-sentiment-analysis](https://github.com/joalsebaey/Brainwave_Matrix_Intern_task2))
+[Yousef Alsebaey](https://github.com/joalsebaey)
