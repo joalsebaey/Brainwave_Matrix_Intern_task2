@@ -9,20 +9,6 @@ from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-# Ensure NLTK resources are downloaded
-def download_nltk_resources():
-    """Download required NLTK resources"""
-    resources = ['punkt', 'stopwords', 'wordnet']
-    for resource in resources:
-        try:
-            nltk.data.find(f'tokenizers/{resource}')
-        except LookupError:
-            print(f"Downloading {resource}...")
-            nltk.download(resource, quiet=True)
-
-# Call this function to ensure resources are available
-download_nltk_resources()
-
 def clean_text(text):
     """
     Clean and normalize text data.
@@ -69,7 +55,7 @@ def tokenize_text(text):
     Returns:
         list: List of tokens
     """
-    return word_tokenize(text)
+    return word_tokenize(text, preserve_line=True)
 
 def remove_stopwords(tokens):
     """
